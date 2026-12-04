@@ -103,9 +103,9 @@ def generate_c(df: pd.DataFrame, n: int) -> pd.DataFrame:
     ]
 
     # C4. Custodian Confirmation Requirement
-    df["requires_custodian_confirmation"] = (
+    df["requires_custodian_confirmation"] = [
         client["is_institutional"]
         for client in selected_clients
-    )
+    ]
 
     return df
