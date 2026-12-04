@@ -20,9 +20,6 @@ Section A: Trade Identity
 # ---------------------------------
 # General Configurations
 
-START_DATE = "2025-01-01"
-END_DATE = "2025-12-31"
-
 RANDOM_SEED = 42
 
 T0_PROBABILITY = 0.10
@@ -35,6 +32,14 @@ CLEARING_CORP_MAPPING = {
 # ---------------------------------
 # Source Reference Data
 
+# NOTE: Loading reference data separately for now. To be fixed in later versions.
+
+DATES = load_reference_data("dates.yaml")["dates"]
+
+START_DATE = DATES["dataset_start_date"]
+END_DATE = DATES["dataset_end_date"]
+
+# Load trade related references
 def load_references():
 
     # Sources reference data from shared/reference_data/

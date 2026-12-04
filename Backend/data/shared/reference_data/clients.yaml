@@ -2,22 +2,12 @@ clients:
   - client_id: CLIENT001
     client_type: RETAIL
     is_institutional: false
+    history:
+      fail_rate_30d: 0.02
 
   - client_id: CLIENT002
     client_type: HNI
     is_institutional: true
     custodian_id: CUST001
-
-  - client_id: CLIENT003
-    client_type: FPI
-    is_institutional: true
-    custodian_id: CUST002
-
-  - client_id: CLIENT004
-    client_type: MUTUAL_FUND
-    is_institutional: true
-    custodian_id: CUST003
-
-  - client_id: CLIENT005
-    client_type: PROPRIETARY
-    is_institutional: false
+    history:
+      fail_rate_30d: 0.05

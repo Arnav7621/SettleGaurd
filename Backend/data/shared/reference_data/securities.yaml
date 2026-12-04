@@ -1,24 +1,16 @@
 securities:
   - isin: INE000A01015
     symbol: ALPHA
+    market:
+      security_delivery_pct: 92.5
+      adv_20d: 1500000
+      volatility_20d: 0.018
+      is_price_band_stock: false
 
   - isin: INE000B01017
     symbol: BRAVO
-
-  - isin: INE000C01019
-    symbol: CHARLIE
-
-  - isin: INE000D01021
-    symbol: DELTA
-
-  - isin: INE000E01023
-    symbol: ECHO
-
-  - isin: INE000F01025
-    symbol: FOXTROT
-
-  - isin: INE000G01027
-    symbol: GOLF
-
-  - isin: INE000H01029
-    symbol: HOTEL
+    market:
+      security_delivery_pct: 85.0
+      adv_20d: 850000
+      volatility_20d: 0.032
+      is_price_band_stock: true
