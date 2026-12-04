@@ -1,0 +1,29 @@
+
+schema:
+  name: settle_guard_trade_dataset
+  version: "0.1.0"
+  status: draft
+
+  description: >
+    Master schema definition for the SettleGuard AI
+    synthetic trade dataset.
+
+  components:
+
+    - name: generator_schema
+      file: generator_schema.yaml
+      section_range: A-F
+      column_count: 38
+      description: Trade inputs and market context
+
+    - name: outcome_schema
+      file: outcome_schema.yaml
+      section_range: G
+      column_count: 8
+      description: Settlement outcomes and associated costs
+
+  output:
+    dataset_name: trade_dataset
+    formats:
+      - csv
+      - parquet
