@@ -1,29 +1,21 @@
-
 import sys
 from pathlib import Path
 
+# --------------------------------------------------
+# Pipeline Imports
+from generator.generator import main as run_generator
 
 # --------------------------------------------------
 # Project Path Configuration
-# --------------------------------------------------
 
 DATA_DIR = Path(__file__).resolve().parent
 
-# Ensure Backend/data is available for imports
+# Ensure Backend/data available for imports
 if str(DATA_DIR) not in sys.path:
     sys.path.insert(0, str(DATA_DIR))
 
-
 # --------------------------------------------------
-# Pipeline Imports
-# --------------------------------------------------
-
-from generator.generator import main as run_generator
-
-
-# --------------------------------------------------
-# Main Entry Point
-# --------------------------------------------------
+# Main function
 
 def main() -> None:
     print("=" * 55)
@@ -33,7 +25,6 @@ def main() -> None:
     run_generator()
 
     print("\nData pipeline execution completed.")
-
 
 if __name__ == "__main__":
     main()
