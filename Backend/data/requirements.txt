@@ -2,3 +2,5 @@ numpy
 pandas
 duckdb
 parquet
+pyarrow
+pyyaml

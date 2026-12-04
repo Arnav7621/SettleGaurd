@@ -1,60 +1,53 @@
-schema:
-  name: outcome_columns_dataset
-  version: "0.1.0"
-  status: draft
-  description: >
-    Outcome feature columns dataset schema
+columns:
 
-  columns:
+  # G. Outcomes (Labels, Not Model Inputs)
 
-    # G. Outcomes (Labels, Not Model Inputs)
+  - name: failed
+    section: G
+    type: int
+    allowed_values: [0, 1]
+    description: Target. Did the trade fail to settle on time?
 
-    - name: failed
-      section: G
-      type: int
-      allowed_values: [0, 1]
-      description: Target. Did the trade fail to settle on time?
+  - name: fail_reason
+    section: G
+    type: category
+    allowed_values:
+      - SHORT_DELIVERY
+      - FUNDS_SHORTFALL
+      - LATE_CONFIRMATION
+      - DETAIL_MISMATCH
+      - NONE
 
-    - name: fail_reason
-      section: G
-      type: category
-      allowed_values:
-        - SHORT_DELIVERY
-        - FUNDS_SHORTFALL
-        - LATE_CONFIRMATION
-        - DETAIL_MISMATCH
-        - NONE
+  - name: auction_price_diff_inr
+    section: G
+    type: float
+    description: Price difference paid if sent to auction
 
-    - name: auction_price_diff_inr
-      section: G
-      type: float
-      description: Price difference paid if sent to auction
+  - name: penalty_inr
+    section: G
+    type: float
+    description: Penalty charged
 
-    - name: penalty_inr
-      section: G
-      type: float
-      description: Penalty charged
+  - name: funding_cost_inr
+    section: G
+    type: float
+    description: Cost of delay
 
-    - name: funding_cost_inr
-      section: G
-      type: float
-      description: Cost of delay
+  - name: total_fail_cost_inr
+    section: G
+    type: float
+    description: Sum of the above; ground truth for the simulation
 
-    - name: total_fail_cost_inr
-      section: G
-      type: float
-      description: Sum of the above; ground truth for the simulation
+  - name: fix_type
+    section: G
+    type: category
+    allowed_values:
+      - ARRANGE_SHARES
+      - ARRANGE_FUNDS
+      - CHASE_CUSTODIAN
+      - CORRECT_DETAILS
 
-    - name: fix_type
-      section: G
-      type: category
-      allowed_values:
-        - ARRANGE_SHARES
-        - ARRANGE_FUNDS
-        - CHASE_CUSTODIAN
-        - CORRECT_DETAILS
-
-    - name: fix_time_min
-      section: G
-      type: float
-      description: Ops minutes needed to fix this trade
+  - name: fix_time_min
+    section: G
+    type: float
+    description: Ops minutes needed to fix this trade

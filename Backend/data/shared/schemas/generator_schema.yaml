@@ -1,212 +1,205 @@
-schema:
-  name: generator_columns_dataset
-  version: "0.1.0"
-  status: draft
-  description: >
-    Input feature columns dataset schema
+columns:
 
-  columns:
+  # A. Trade Identity
+  - name: trade_id
+    section: A
+    type: string
+    description: Unique ID
 
-    # A. Trade Identity
-    - name: trade_id
-      section: A
-      type: string
-      description: Unique ID
+  - name: trade_date
+    section: A
+    type: date
+    description: Day the trade happened
 
-    - name: trade_date
-      section: A
-      type: date
-      description: Day the trade happened
+  - name: settlement_date
+    section: A
+    type: date
+    description: Due date (T+1, or T+0 for the optional same-day segment)
 
-    - name: settlement_date
-      section: A
-      type: date
-      description: Due date (T+1, or T+0 for the optional same-day segment)
+  - name: settlement_cycle
+    section: A
+    type: category
+    allowed_values: [T+1, T+0]
 
-    - name: settlement_cycle
-      section: A
-      type: category
-      allowed_values: [T+1, T+0]
+  - name: exchange
+    section: A
+    type: category
+    allowed_values: [NSE, BSE]
 
-    - name: exchange
-      section: A
-      type: category
-      allowed_values: [NSE, BSE]
+  - name: clearing_corp
+    section: A
+    type: category
+    allowed_values: [NCL, ICCL]
 
-    - name: clearing_corp
-      section: A
-      type: category
-      allowed_values: [NCL, ICCL]
+  - name: depository
+    section: A
+    type: category
+    allowed_values: [NSDL, CDSL]
 
-    - name: depository
-      section: A
-      type: category
-      allowed_values: [NSDL, CDSL]
+  - name: isin
+    section: A
+    type: string
+    description: Security ID
 
-    - name: isin
-      section: A
-      type: string
-      description: Security ID
+  - name: symbol
+    section: A
+    type: string
+    description: Ticker
 
-    - name: symbol
-      section: A
-      type: string
-      description: Ticker
+  # B. Trade Details
+  - name: side
+    section: B
+    type: category
+    description: BUY or SELL from our client's view
+    allowed_values: [BUY, SELL]
 
-    # B. Trade Details
-    - name: side
-      section: B
-      type: category
-      description: BUY or SELL from our client's view
-      allowed_values: [BUY, SELL]
+  - name: quantity
+    section: B
+    type: int
+    description: Number of shares
 
-    - name: quantity
-      section: B
-      type: int
-      description: Number of shares
+  - name: price
+    section: B
+    type: float
+    description: Price per share (INR)
 
-    - name: price
-      section: B
-      type: float
-      description: Price per share (INR)
+  - name: notional_inr
+    section: B
+    type: float
+    description: Quantity multiplied by price
 
-    - name: notional_inr
-      section: B
-      type: float
-      description: Quantity multiplied by price
+  - name: trade_time
+    section: B
+    type: timestamp
+    description: When the trade was executed
 
-    - name: trade_time
-      section: B
-      type: timestamp
-      description: When the trade was executed
+  # C. Client and Custodian
+  - name: client_id
+    section: C
+    type: string
+    description: Client identifier
 
-    # C. Client and Custodian
-    - name: client_id
-      section: C
-      type: string
-      description: Client identifier
+  - name: client_type
+    section: C
+    type: category
+    allowed_values:
+      - RETAIL
+      - HNI
+      - FPI
+      - MUTUAL_FUND
+      - PROPRIETARY
 
-    - name: client_type
-      section: C
-      type: category
-      allowed_values:
-        - RETAIL
-        - HNI
-        - FPI
-        - MUTUAL_FUND
-        - PROPRIETARY
+  - name: custodian_id
+    section: C
+    type: string
+    nullable: true
+    description: Custodian bank; null for retail and proprietary
 
-    - name: custodian_id
-      section: C
-      type: string
-      nullable: true
-      description: Custodian bank; null for retail and proprietary
+  - name: requires_custodian_confirmation
+    section: C
+    type: bool
+    description: True for institutional trades
 
-    - name: requires_custodian_confirmation
-      section: C
-      type: bool
-      description: True for institutional trades
+  # D. Delivery and Funds Position
+  - name: demat_holding_qty
+    section: D
+    type: int
+    description: Shares the seller holds at start of day (sell side)
 
-    # D. Delivery and Funds Position
-    - name: demat_holding_qty
-      section: D
-      type: int
-      description: Shares the seller holds at start of day (sell side)
+  - name: holding_coverage_ratio
+    section: D
+    type: float
+    description: Demat holding quantity divided by quantity; below 1 means short delivery risk
 
-    - name: holding_coverage_ratio
-      section: D
-      type: float
-      description: Demat holding quantity divided by quantity; below 1 means short delivery risk
+  - name: shares_pledged_qty
+    section: D
+    type: int
+    description: Shares locked or pledged and not deliverable
 
-    - name: shares_pledged_qty
-      section: D
-      type: int
-      description: Shares locked or pledged and not deliverable
+  - name: funds_available_inr
+    section: D
+    type: float
+    description: Cash available (buy side)
 
-    - name: funds_available_inr
-      section: D
-      type: float
-      description: Cash available (buy side)
+  - name: funds_coverage_ratio
+    section: D
+    type: float
+    description: Funds available divided by notional value
 
-    - name: funds_coverage_ratio
-      section: D
-      type: float
-      description: Funds available divided by notional value
+  # E. Timing
+  - name: confirmation_time
+    section: E
+    type: timestamp
+    nullable: true
+    description: When the custodian confirmed (null if not yet)
 
-    # E. Timing
-    - name: confirmation_time
-      section: E
-      type: timestamp
-      nullable: true
-      description: When the custodian confirmed (null if not yet)
+  - name: confirmation_lag_min
+    section: E
+    type: float
+    description: Minutes between trade and confirmation
 
-    - name: confirmation_lag_min
-      section: E
-      type: float
-      description: Minutes between trade and confirmation
+  - name: payin_cutoff_time
+    section: E
+    type: timestamp
+    description: Deadline to deliver shares or funds
 
-    - name: payin_cutoff_time
-      section: E
-      type: timestamp
-      description: Deadline to deliver shares or funds
+  - name: minutes_to_cutoff
+    section: E
+    type: float
+    description: Time left at scoring moment
 
-    - name: minutes_to_cutoff
-      section: E
-      type: float
-      description: Time left at scoring moment
+  - name: is_confirmed
+    section: E
+    type: bool
+    description: Confirmed at scoring time
 
-    - name: is_confirmed
-      section: E
-      type: bool
-      description: Confirmed at scoring time
+  # F. History and Market Context
+  - name: client_fail_rate_30d
+    section: F
+    type: float
+    description: Client's past failure rate
 
-    # F. History and Market Context
-    - name: client_fail_rate_30d
-      section: F
-      type: float
-      description: Client's past failure rate
+  - name: custodian_fail_rate_30d
+    section: F
+    type: float
+    description: Custodian's past failure rate
 
-    - name: custodian_fail_rate_30d
-      section: F
-      type: float
-      description: Custodian's past failure rate
+  - name: security_delivery_pct
+    section: F
+    type: float
+    description: Percentage of volume that is actual delivery (from NSE data)
 
-    - name: security_delivery_pct
-      section: F
-      type: float
-      description: Percentage of volume that is actual delivery (from NSE data)
+  - name: adv_20d
+    section: F
+    type: float
+    description: 20-day average daily volume
 
-    - name: adv_20d
-      section: F
-      type: float
-      description: 20-day average daily volume
+  - name: qty_to_adv_ratio
+    section: F
+    type: float
+    description: Quantity divided by ADV; high means illiquid for this size
 
-    - name: qty_to_adv_ratio
-      section: F
-      type: float
-      description: Quantity divided by ADV; high means illiquid for this size
+  - name: volatility_20d
+    section: F
+    type: float
+    description: Recent price volatility
 
-    - name: volatility_20d
-      section: F
-      type: float
-      description: Recent price volatility
+  - name: is_price_band_stock
+    section: F
+    type: bool
+    description: Stock under tight circuit limits
 
-    - name: is_price_band_stock
-      section: F
-      type: bool
-      description: Stock under tight circuit limits
+  - name: is_expiry_day
+    section: F
+    type: bool
+    description: F&O expiry day
 
-    - name: is_expiry_day
-      section: F
-      type: bool
-      description: F&O expiry day
+  - name: is_month_end
+    section: F
+    type: bool
+    description: Month-end flag
 
-    - name: is_month_end
-      section: F
-      type: bool
-      description: Month-end flag
-
-    - name: is_market_holiday_adjacent
-      section: F
-      type: bool
-      description: Next to a holiday
+  - name: is_market_holiday_adjacent
+    section: F
+    type: bool
+    description: Next to a holiday
