@@ -1,0 +1,24 @@
+securities:
+  - isin: INE000A01015
+    symbol: ALPHA
+
+  - isin: INE000B01017
+    symbol: BRAVO
+
+  - isin: INE000C01019
+    symbol: CHARLIE
+
+  - isin: INE000D01021
+    symbol: DELTA
+
+  - isin: INE000E01023
+    symbol: ECHO
+
+  - isin: INE000F01025
+    symbol: FOXTROT
+
+  - isin: INE000G01027
+    symbol: GOLF
+
+  - isin: INE000H01029
+    symbol: HOTEL

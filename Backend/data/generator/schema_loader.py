@@ -1,6 +1,7 @@
-from pathlib import Path
-import yaml
 import pandas as pd
+from pathlib import Path
+# import helper functions
+from utils.loader import load_schema
 
 '''
 Loads the Schema and generates an empty dataframe for data generation
@@ -19,40 +20,15 @@ SCHEMA_DIR = ROOT_FILE / "shared" / "schemas"
 TRADE_SCHEMA_PATH = SCHEMA_DIR / "trade_schema.yaml"
 
 # ---------------------------------
-# Load YAML files
-
-def load_yaml(file_path: Path) -> dict:
-
-    '''
-    Loads required YAML schema file
-    '''
-
-    if not file_path.exists():
-        raise FileNotFoundError( f"Schema File Not Found At: {file_path}" )
-
-    with file_path.open("r", encoding="utf-8") as file:
-        data = yaml.safe_load(file)
-
-    # [Testing]
-    # print(data)
-
-    if not isinstance(data, dict):
-        raise ValueError(
-            f"Invalid YAML file At: {file_path}"
-        )
-
-    return data
-
-# ---------------------------------
 # Load schema from YAML files
 
-def load_schema() -> dict:
+def load_trade_schema() -> dict:
 
     '''
     Loads Schema from YAML file
     '''
 
-    trade_schema = load_yaml(TRADE_SCHEMA_PATH)
+    trade_schema = load_schema("trade_schema.yaml")
 
     schema_metadata = trade_schema.get("schema")
 
@@ -73,9 +49,7 @@ def load_schema() -> dict:
     for component in components:
 
         component_file = component["file"]
-        component_path = SCHEMA_DIR / component_file
-
-        component_data = load_yaml(component_path)
+        component_data = load_schema(component_file)
 
         columns = component_data.get("columns")
 
@@ -114,7 +88,7 @@ def initialize_schema() -> dict:
     Load schema definitions and initialize an empty DataFrame
     '''
 
-    schema = load_schema()
+    schema = load_trade_schema()
 
     dataframe = initialize_df(schema)
 
@@ -125,9 +99,15 @@ def initialize_schema() -> dict:
         "dataframe": dataframe
     }
 
-'''
-[Testing]
+
+# [Testing]
 
 if __name__ == "__main__":
-    load_yaml(TRADE_SCHEMA_PATH)
-'''
+    
+    # load schema
+    schema = initialize_schema()
+    # empty dataframe
+    df = schema["dataframe"]
+
+    print(df.shape)
+    print(df)
