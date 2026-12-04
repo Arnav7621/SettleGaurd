@@ -2,6 +2,10 @@ from pathlib import Path
 import yaml
 import pandas as pd
 
+'''
+Loads the Schema and generates an empty dataframe for data generation
+'''
+
 # ---------------------------------
 # Path Confifurations
 
@@ -29,7 +33,7 @@ def load_yaml(file_path: Path) -> dict:
     with file_path.open("r", encoding="utf-8") as file:
         data = yaml.safe_load(file)
 
-    # [local test]
+    # [Testing]
     # print(data)
 
     if not isinstance(data, dict):
