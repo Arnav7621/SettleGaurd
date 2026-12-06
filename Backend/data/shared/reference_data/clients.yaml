@@ -1,0 +1,13 @@
+clients:
+  - client_id: CLIENT001
+    client_type: RETAIL
+    is_institutional: false
+    history:
+      fail_rate_30d: 0.02
+
+  - client_id: CLIENT002
+    client_type: HNI
+    is_institutional: true
+    custodian_id: CUST001
+    history:
+      fail_rate_30d: 0.05

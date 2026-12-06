@@ -1,0 +1,8 @@
+custodians:
+  - custodian_id: CUST001
+    history:
+      fail_rate_30d: 0.03
+
+  - custodian_id: CUST002
+    history:
+      fail_rate_30d: 0.07

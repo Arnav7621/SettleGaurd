@@ -1,0 +1,21 @@
+trade_details:
+  sides:
+    values:
+      - BUY
+      - SELL
+    probabilities:
+      - 0.5
+      - 0.5
+
+  quantity:
+    min: 1
+    max: 5000
+
+  price:
+    min: 50.0
+    max: 3000.0
+    precision: 2
+
+  trading_session:
+    market_open: "09:15:00"
+    market_close: "15:30:00"
